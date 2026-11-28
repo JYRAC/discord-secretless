@@ -1,0 +1,31 @@
+services:
+ - type: web
+   name: discord-broker
+   runtime: docker
+   dockerfilePath: ./deploy/broker/Dockerfile
+   dockerContext: .
+   plan: free
+   autoDeploy: false
+   envVars:
+     # ---- NetBird ----
+     # NB_SETUP_KEY（仮のピアの、使い捨てキー）と OPENBAO_WRAPPED_TOKEN は、deploy-secrets.yml が、
+     # デプロイのたびに作って渡すので、ここには書かない。
+     # 固定のピアの設定（netbird_config_b64）と Discord トークンと、フォールバックの証明書は、
+     # OpenBao の kv/secrets/discord-broker/config から受け取る。
+     - key: NB_HOSTNAME
+       value: "discord-broker"
+     - key: OPENBAO_NB_ADDR
+       value: "https://100.125.124.43:8210"
+     # ---- ブローカー ----
+     # Bot が検証する名前。証明書の名前（discord-broker.netbird.cloud）と一致させる。ポートは付けない（443 は Bot 側の nbtcp が受ける）。
+     - key: PUBLIC_GATEWAY_URL
+       value: "wss://discord-broker.netbird.cloud"
+     # Bot が使う intents の上限（これを超える IDENTIFY は拒否される）
+     - key: ALLOWED_INTENTS
+       value: "Guilds,GuildMembers,GuildInvites,GuildVoiceStates,GuildMessages,GuildMessageReactions,DirectMessages,DirectMessageReactions,MessageContent"
+     - key: POLICY_MODE
+       value: "denylist"
+     # 複数 Bot: 空白区切りの Bot 名。kv/secrets/discord-broker/config の discord_token_<Bot名> と、bots.json の bots に対応させる。
+     # 単一 Bot で、従来どおりダミートークンで動かすなら、この行を消す（kv の discord_token を使う）。
+     - key: BROKER_BOTS
+       value: "jyracbot"

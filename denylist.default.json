@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "routes": [
+    "DELETE /guilds/:id",
+    "PATCH  /guilds/:id",
+    "DELETE /users/@me/guilds/:id",
+    "PATCH  /users/@me",
+
+    "PUT    /guilds/:id/bans/:id",
+    "DELETE /guilds/:id/bans/:id",
+    "POST   /guilds/:id/bulk-ban",
+    "DELETE /guilds/:id/members/:id",
+    "PUT    /guilds/:id/members/:id",
+    "POST   /guilds/:id/prune",
+
+    "POST   /guilds/:id/roles",
+    "PATCH  /guilds/:id/roles",
+    "PATCH  /guilds/:id/roles/:id",
+    "DELETE /guilds/:id/roles/:id",
+
+    "DELETE /channels/:id/permissions/:id",
+    "PATCH  /guilds/:id/channels",
+    "POST   /channels/:id/invites",
+    "POST   /channels/:id/webhooks",
+    "PATCH  /webhooks/:id",
+    "DELETE /webhooks/:id",
+
+    "POST   /guilds/:id/emojis",
+    "PATCH  /guilds/:id/emojis/:id",
+    "DELETE /guilds/:id/emojis/:id",
+    "POST   /guilds/:id/stickers",
+    "DELETE /guilds/:id/stickers/:id",
+    "POST   /guilds/:id/scheduled-events",
+    "DELETE /guilds/:id/scheduled-events/:id",
+    "PATCH  /guilds/:id/widget",
+    "PATCH  /guilds/:id/mfa"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "credential_keys": {
+    "jyracbot-1": { "bot": "jyracbot", "public_key": "CVmHSOfO/VX8bPQxqLcnuWx4urEMa6nFLgi73s1B8KA=" }
+  },
+  "bots": {
+    "jyracbot": {
+      "token_file": "/tmp/secrets/jyracbot-token",
+      "allowed_intents": "Guilds,GuildMembers,GuildInvites,GuildVoiceStates,GuildMessages,GuildMessageReactions,DirectMessages,DirectMessageReactions,MessageContent",
+      "max_buffer_mb": 4
+    }
+  }
+}

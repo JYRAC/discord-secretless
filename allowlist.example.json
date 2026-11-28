@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "routes": [
+    "GET    /users/@me",
+    "GET    /users/:id",
+    "POST   /users/@me/channels",
+    "GET    /channels/:id",
+    "GET    /channels/:id/messages",
+    "POST   /channels/:id/messages",
+    "PATCH  /channels/:id/messages/:id",
+    "DELETE /channels/:id/messages/:id",
+    "PUT    /channels/:id/messages/:id/reactions/:emoji/@me",
+    "DELETE /channels/:id/messages/:id/reactions/:emoji/@me",
+    "DELETE /channels/:id/messages/:id/reactions/:emoji/:id",
+    "GET    /channels/:id/messages/:id/reactions/:emoji",
+    "PUT    /channels/:id/permissions/:id",
+    "GET    /guilds/:id",
+    "GET    /guilds/:id/channels",
+    "POST   /guilds/:id/channels",
+    "PUT    /guilds/:id/members/:id/roles/:id",
+    "DELETE /guilds/:id/members/:id/roles/:id",
+    "PATCH  /guilds/:id/members/:id",
+    "PUT    /applications/:id/commands",
+    {
+      "route": "POST   /interactions/:id/:token/callback",
+      "auth": "none"
+    },
+    {
+      "route": "PATCH  /webhooks/:id/:token/messages/@original",
+      "auth": "none"
+    },
+    {
+      "route": "POST   /webhooks/:id/:token",
+      "auth": "none"
+    },
+    "DELETE /channels/:id",
+    "PATCH  /channels/:id",
+    "GET    /channels/:id/messages/:id",
+    "POST   /channels/:id/messages/bulk-delete",
+    "GET    /guilds/:id/members",
+    "GET    /guilds/:id/members/:id",
+    "PATCH  /guilds/:id/members/@me",
+    "GET    /users/@me/guilds",
+    {
+      "route": "GET    /webhooks/:id/:token/messages/@original",
+      "auth": "none"
+    }
+  ]
+}
