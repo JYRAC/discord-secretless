@@ -8,7 +8,9 @@ Discord Bot のトークンを、Bot プロセスから完全に追い出すた�
 > **⚠ 先に読んでください**
 > - **内部向けに作ったものです（v0.x）。** `deploy/` と `.github/workflows/` に出てくるホスト名、リポジトリ名、IP アドレス、OpenBao のパスなどは、作者の環境の値です。使う場合は、自分の環境の値に置き換えてください。
 > - **保証もサポートもありません。** 実際の Discord での検証は限定的です（「既知の制限」を参照）。
-> - **非 loopback で listen すると、このプロセスは無認証で、トークン注入付きの転送を行います。** 到達制御（NetBird の ACL など）は利用者の責任です。誤って公開すると、誰でも Bot のトークンで Discord を操作できます。
+> - **非 loopback で listen するときは、到達制御（NetBird の ACL など）を必ず設定してください。**
+>   - 単一 Bot モード（`DISCORD_TOKEN_FILE`）は**無認証**です。到達できる人は誰でも、Bot のトークンつきで Discord を操作できます。
+>   - 複数 Bot モード（`BOTS_FILE`）は、署名つき資格情報で Bot を識別します。ただし資格情報は、盗まれると期限内は使えるので、到達制御は引き続き必要です。
 
 ```
 Bot (ダミートークン) ──ws/http──▶ [このプロセス: トークン保持] ──wss/https──▶ Discord
@@ -24,7 +26,7 @@ Gateway の URL は `/gateway/bot` の応答（ブローカー自身）で決ま
 実物の discord.js 14.26.3 で `test/e2e/discordjs.test.ts` が検証している。
 
 ## 起動
-サブコマンドは 2 つ: `serve`（ブローカー本体）と `health`（公開側の入口。`HEALTH_OK_FILE` の有無で `/healthz` を 200/404 にし、`CERT_INFO_FILE` を `/cert-info` で返す。`0.0.0.0` で待ち受ける唯一のプロセスで、静的な応答しかしない）。
+サブコマンドは 2 つ: `serve`（ブローカー本体）と `health`（公開側の入口。`HEALTH_OK_FILE`（必須）の有無で `/healthz` を 200/404 にし、`CERT_INFO_FILE` を `/cert-info` で返す。待ち受けポートは `PUBLIC_HEALTH_PORT`（なければ `PORT`、既定 10000）。`0.0.0.0` で待ち受ける唯一のプロセスで、静的な応答しかしない）。
 Render / NetBird / OpenBao 上へのデプロイは `deploy/README.md`（**未検証**）。
 ```
 npm ci --ignore-scripts
@@ -32,6 +34,7 @@ npm run build                       # dist/main.mjs（単一ファイル。実�
 DISCORD_TOKEN_FILE=/dev/shm/token ALLOWED_INTENTS=Guilds,GuildMessages node dist/main.mjs serve
 # 開発時: npm start
 ```
+`POLICY_FILE` の既定値は相対パスなので、リポジトリのルートで実行するか、`POLICY_FILE` を絶対パスで指定する。
 
 | 環境変数 | 既定 | 説明 |
 |---|---|---|
@@ -76,7 +79,7 @@ DISCORD_TOKEN_FILE=/dev/shm/token ALLOWED_INTENTS=Guilds,GuildMessages node dist
 - denylist: 載っているものだけ拒否（大文字小文字は無視して照合）。allowlist: 載っているものだけ通す（完全一致）。
 - パスにトークンを含む経路（`/interactions/…`, `/webhooks/:id/:token…`）には Authorization を付けない。
 - レート制限は事前に待たせる（バケット + グローバル）。待ちが長いときはプロキシが Discord 互換の 429 を返す。上流の 429 は状態に反映して素通し。
-- 無効リクエスト（401/403/429）を 10 分窓で数え、5000 で警告、9000 で新規を 503 で遮断する。
+- 上流が返した 401/403/429（`shared` スコープの 429 を除く）を「無効リクエスト」として 10 分窓で数え、5000 で警告、9000 で新規を 503 で遮断する。
 
 **Gateway（v0.1 は単一シャード）**
 - ワーカーの IDENTIFY は検証して消費するだけ。上流の IDENTIFY はトークンを注入して組み立てる（トークンを扱うのは `upstream.ts` の 1 か所）。
@@ -89,7 +92,7 @@ DISCORD_TOKEN_FILE=/dev/shm/token ALLOWED_INTENTS=Guilds,GuildMessages node dist
 守る: Bot プロセスからの**トークンの持ち出しと永続化**。許可範囲を超える REST 操作（denylist/allowlist）。IDENTIFY・レート制限の暴走。
 守らない: 侵害されたワーカーが、**許可された範囲で Bot の権限を行使すること**（上限は Bot に付与した Discord 権限）。このプロセス自体の侵害。
 Bot に残る他のシークレット（Firebase、Google、Gemini 等）。ボイス（UDP）接続（現状の Bot は未使用）。
-到達制御（NetBird ACL）は利用者の責任。非 loopback で listen する場合、このプロセスは**無認証**でトークン注入付きの転送を行う。
+到達制御（NetBird ACL）は利用者の責任。単一 Bot モードで非 loopback に listen する場合、このプロセスは**無認証**でトークン注入付きの転送を行う。複数 Bot モードでは署名つき資格情報が必要だが、盗まれた資格情報は期限内は使える。
 
 ## 既知の制限
 - 実際の Discord では未検証（close code の出方、`RESUMED` の `s`、READY 前切断など。テストは模擬相手）。
