@@ -15,7 +15,7 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/ws": "8.18.2",
-    "discord.js": "14.26.3",
+    "discord.js": "14.28.1",
     "esbuild": "0.28.2",
     "typescript": "5.9.2"
   },
