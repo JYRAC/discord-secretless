@@ -2,7 +2,7 @@
 # ビルドのコンテキストは、このリポジトリのルート（render.yaml の dockerContext: .）。
 
 # --- ブローカーを、実行時に node_modules が要らない 1 ファイルにまとめる
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /src
 COPY package.json package-lock.json tsconfig.json ./
 RUN npm ci --ignore-scripts
@@ -19,7 +19,7 @@ RUN apk add --no-cache curl && \
     tar -xzf /tmp/netbird.tar.gz -C /tmp/netbird-bin netbird
 
 # --- 実行用
-FROM node:22-alpine
+FROM node:25-alpine
 
 ARG BAO_VERSION=2.7.2
 # openssl は、証明書の期限を、公開側の /cert-info に出すために使う（無くても動く）
