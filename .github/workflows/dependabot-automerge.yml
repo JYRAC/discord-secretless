@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: meta
-        uses: dependabot/fetch-metadata@v2
+        uses: dependabot/fetch-metadata@v3
 
       # パッチとマイナーだけ。メジャーと Docker は手動でマージする。
       - name: Enable auto-merge
