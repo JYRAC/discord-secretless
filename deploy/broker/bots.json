@@ -1,12 +1,30 @@
 {
   "version": 1,
   "credential_keys": {
-    "jyracbot-1": { "bot": "jyracbot", "public_key": "CVmHSOfO/VX8bPQxqLcnuWx4urEMa6nFLgi73s1B8KA=" }
+    "jyracbot-1":    { "bot": "jyracbot",     "public_key": "CVmHSOfO/VX8bPQxqLcnuWx4urEMa6nFLgi73s1B8KA=" },
+    "jyrac-quake-1": { "bot": "jyrac-quake",  "public_key": "PM40c6j08EWsf73eimA+A/lKQrbXoAR/NM7s7tjfjHE=" },
+    "jyrac-game-1":  { "bot": "jyrac-game",   "public_key": "7NLw1VshCSPlIL9i37ry8EylOfEaYmyrxUFeM9OVG0s=" },
+    "jyrac-google-1":{ "bot": "jyrac-google", "public_key": "LO9jA9YYf6UXTpSbaoVyeIYPActH16Bo8g6qMw1Jx4U=" }
   },
   "bots": {
     "jyracbot": {
       "token_file": "/tmp/secrets/jyracbot-token",
       "allowed_intents": "Guilds,GuildMembers,GuildInvites,GuildVoiceStates,GuildMessages,GuildMessageReactions,DirectMessages,DirectMessageReactions,MessageContent",
+      "max_buffer_mb": 4
+    },
+    "jyrac-quake": {
+      "token_file": "/tmp/secrets/jyrac-quake-token",
+      "allowed_intents": "Guilds",
+      "max_buffer_mb": 4
+    },
+    "jyrac-game": {
+      "token_file": "/tmp/secrets/jyrac-game-token",
+      "allowed_intents": "Guilds,GuildVoiceStates,GuildMessages,DirectMessages,DirectMessageReactions",
+      "max_buffer_mb": 4
+    },
+    "jyrac-google": {
+      "token_file": "/tmp/secrets/jyrac-google-token",
+      "allowed_intents": "Guilds",
       "max_buffer_mb": 4
     }
   }
