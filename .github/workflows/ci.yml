@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+    # CI が成功すると、自動でデプロイされる。ワークフローだけの変更では、デプロイしない
+    paths-ignore:
+      - "**.md"
+      - ".github/workflows/verify-update.yml"
+      - ".github/workflows/trivy.yml"
+      - ".github/workflows/watchdog.yml"
 
 permissions:
   contents: read
