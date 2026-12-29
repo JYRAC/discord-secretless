@@ -28,4 +28,4 @@ services:
      # 複数 Bot: 空白区切りの Bot 名。kv/secrets/discord-broker/config の discord_token_<Bot名> と、bots.json の bots に対応させる。
      # 単一 Bot で、従来どおりダミートークンで動かすなら、この行を消す（kv の discord_token を使う）。
      - key: BROKER_BOTS
-       value: "jyracbot"
+       value: "jyracbot jyrac-weather"

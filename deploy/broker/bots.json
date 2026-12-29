@@ -1,10 +1,26 @@
 {
   "version": 1,
   "credential_keys": {
-    "jyracbot-1":    { "bot": "jyracbot",     "public_key": "CVmHSOfO/VX8bPQxqLcnuWx4urEMa6nFLgi73s1B8KA=" },
-    "jyrac-quake-1": { "bot": "jyrac-quake",  "public_key": "PM40c6j08EWsf73eimA+A/lKQrbXoAR/NM7s7tjfjHE=" },
-    "jyrac-game-1":  { "bot": "jyrac-game",   "public_key": "7NLw1VshCSPlIL9i37ry8EylOfEaYmyrxUFeM9OVG0s=" },
-    "jyrac-google-1":{ "bot": "jyrac-google", "public_key": "LO9jA9YYf6UXTpSbaoVyeIYPActH16Bo8g6qMw1Jx4U=" }
+    "jyracbot-1": {
+      "bot": "jyracbot",
+      "public_key": "CVmHSOfO/VX8bPQxqLcnuWx4urEMa6nFLgi73s1B8KA="
+    },
+    "jyrac-quake-1": {
+      "bot": "jyrac-quake",
+      "public_key": "PM40c6j08EWsf73eimA+A/lKQrbXoAR/NM7s7tjfjHE="
+    },
+    "jyrac-game-1": {
+      "bot": "jyrac-game",
+      "public_key": "7NLw1VshCSPlIL9i37ry8EylOfEaYmyrxUFeM9OVG0s="
+    },
+    "jyrac-google-1": {
+      "bot": "jyrac-google",
+      "public_key": "LO9jA9YYf6UXTpSbaoVyeIYPActH16Bo8g6qMw1Jx4U="
+    },
+    "jyrac-weather-1": {
+      "bot": "jyrac-weather",
+      "public_key": "g/rzKcqn6j6IEPm3eAWe2qxplDvfp1GWeM2UtddW0ZY="
+    }
   },
   "bots": {
     "jyracbot": {
@@ -24,6 +40,11 @@
     },
     "jyrac-google": {
       "token_file": "/tmp/secrets/jyrac-google-token",
+      "allowed_intents": "Guilds",
+      "max_buffer_mb": 4
+    },
+    "jyrac-weather": {
+      "token_file": "/tmp/secrets/jyrac-weather-token",
       "allowed_intents": "Guilds",
       "max_buffer_mb": 4
     }
