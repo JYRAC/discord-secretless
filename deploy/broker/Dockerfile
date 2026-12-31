@@ -23,7 +23,7 @@ FROM node:22-alpine
 
 ARG BAO_VERSION=2.7.2
 # openssl は、証明書の期限を、公開側の /cert-info に出すために使う（無くても動く）
-RUN apk add --no-cache curl openssl && \
+RUN apk add --no-cache curl openssl iproute2-ss && \
     curl -fsSL -o /tmp/bao.tar.gz \
       "https://github.com/openbao/openbao/releases/download/v${BAO_VERSION}/openbao_${BAO_VERSION}_linux_amd64.tar.gz" && \
     mkdir -p /tmp/bao-extract && \

@@ -184,5 +184,56 @@ else
 fi
 export POLICY_MODE="${POLICY_MODE:-denylist}" POLICY_FILE="${POLICY_FILE:-/app/denylist.default.json}"
 
+# 通信量の内訳を調べるための一時的な記録(調査が終わったら消す)。10 分ごとに、ログに出すだけ。
+#   NET total : コンテナから外に送ったバイト数(全部の合計)
+#   NET peer  : NetBird の相手ごとの、受信/送信の累計
+(
+  set +e
+  export NB_DAEMON_ADDR=unix:///tmp/nb/netbird.sock
+  tx() { awk 'NR>2 { sub(/:/, " "); if ($1 != "lo") t += $10 } END { printf "%.0f", t }' /proc/net/dev; }
+  udp() { awk '$1 == "Udp:" && $2 ~ /^[0-9]/ { print $5 }' /proc/net/snmp; }
+  prev=$(tx)
+  prev_udp=$(udp)
+  while :; do
+    sleep "${NET_REPORT_SEC:-600}"
+    now=$(tx)
+    echo "NET total tx_bytes=$((now - prev))"
+    prev=$now
+    now=$(udp)
+    echo "NET udp out_datagrams=$((now - prev_udp))"
+    prev_udp=$now
+    netbird status -d 2>/dev/null | awk '
+      /^ [^ ]+:$/        { name = $1; type = "" }
+      /Connection type:/ { type = $3 }
+      /Transfer status/  { sub(/.*\(received\/sent\):? */, ""); if ($0 != "0 B/0 B") print "NET peer " name " " type " " $0 }'
+  done
+) &
+
+# 送信先ごとの内訳(調査が終わったら消す)。10 秒ごとに TCP の接続を見て、10 分ごとに
+# 「プロセス 相手:ポート バイト数」を出す。UDP と、10 秒未満で閉じる接続の多くは数えられない。
+(
+  set +e
+  n=0
+  while :; do
+    ss -tinpHO | awk '{
+      proc = "?"; b = 0
+      if (match($0, /users:\(\("[^"]+/)) proc = substr($0, RSTART + 9, RLENGTH - 9)
+      if (match($0, /bytes_sent:[0-9]+/)) b = substr($0, RSTART + 11, RLENGTH - 11)
+      if ($5 !~ /^(127\.|\[::1\]|\[::ffff:127\.)/) print "S", $4, $5, proc, b
+    }'
+    n=$((n + 1))
+    [ $((n % 60)) -eq 0 ] && echo REPORT
+    sleep 10
+  done | awk '
+    $1 == "S" {
+      k = $2 " " $3; d = $5 - last[k]; if (d < 0) d = $5
+      last[k] = $5; sum[$4 " " $3] += d
+    }
+    $1 == "REPORT" {
+      for (x in sum) if (sum[x] > 1000) printf "NET dest %s %.0f\n", x, sum[x]
+      split("", sum); fflush()
+    }'
+) &
+
 echo "BROKER listen=$LISTEN_HOST:$LISTEN_PORT policy=$POLICY_MODE public=$PUBLIC_GATEWAY_URL bots=${BOTS_LIST:-single}"
 exec env -u HTTPS_PROXY -u https_proxy -u NO_PROXY -u no_proxy node /app/main.mjs serve
