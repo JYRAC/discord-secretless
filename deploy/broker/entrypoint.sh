@@ -1,4 +1,7 @@
 #!/bin/sh
+# 通信量対策: NetBird の P2P 接続を試さず、中継だけにする
+export NB_FORCE_RELAY=true
+
 # Discord ブローカーの起動。rclone の openbao/entrypoint.sh を土台にしている。違いは次の3点:
 #   ・常駐の Agent を使わない。Discord トークンは、起動時に OpenBao から1回だけ取って、ファイルに置く。
 #     （ローテーションは再デプロイで反映する。常駐 Agent に伴う「Agent の死活」「周期トークンの更新」への依存を持たない）
