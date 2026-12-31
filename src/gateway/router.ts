@@ -28,7 +28,7 @@ export class GatewayRouter {
 
   constructor(options: GatewayRouterOptions) {
     this.#o = options;
-    this.#wss = new WebSocketServer({ noServer: true, maxPayload: options.maxPayload, perMessageDeflate: false });
+    this.#wss = new WebSocketServer({ noServer: true, maxPayload: options.maxPayload, perMessageDeflate: true });
   }
 
   handleUpgrade(req: IncomingMessage, socket: Duplex, head: Buffer): void {
